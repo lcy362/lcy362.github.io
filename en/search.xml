@@ -5277,4 +5277,43 @@ protostuff deserilise cost &lt;span class=&quot;hljs_number&quot;&gt;127109&lt;/
         <tag>indie-developer</tag>
       </tags>
   </entry>
+  <entry>
+    <title>Free Server Field Guide: A Multi-Node Inventory from Oracle to Hoody</title>
+    <url>/en/posts/62209/</url>
+    <content><![CDATA[<p>In previous posts I shared some free server resources (<a href="/en/posts/16103/">A Few New Free Servers</a>) and explained how to build a reliable, stable small system on free servers (<a href="/en/posts/1654/">Building a High-Availability System with Unreliable Free VPS as a Broke Indie Developer</a>).</p>
+<p>After running this setup for a while, some of the resources I introduced earlier have changed, and I’ve also found some new usable nodes. So this post is an update on my current setup: what each node can and cannot do, and what problems to expect. Pick the ones that fit your needs, and avoid wasting time on nodes that don’t.</p>
+<p>Bottom line: I’m running four nodes side by side — Hoody and Cloady as the primaries, Altare and Oracle as backups.</p>
+<span id="more"></span>
+
+<p>The two primary nodes, Hoody and Cloady, are both new to this blog, so let me start with them.</p>
+<p><a href="https://hoody.com/">Hoody</a> is a platform that offers free cloud computers. Unlike many “free containers”, it gives you a real virtual machine: its own kernel, systemd, and direct SSH login, rather than a sandbox process that can be reclaimed at any moment. The free plan allows 3 computers, 2 full-machine snapshots, and 3 aliases. Servers don’t expire, but there’s no SLA.</p>
+<p>Hoody is the best overall free server I’ve used; the only catch is the waitlist. The queue moves reasonably fast — I got an email about a week after applying that resources were available, and I never had to add a credit card. Far better than the Oracle queue.</p>
+<p>My machine is 2 vCPU &#x2F; 3 GB RAM &#x2F; 20 GB disk, Debian 13, x86_64, PID 1 is systemd, the login user has passwordless sudo, and the image ships with docker, curl, git, and ssh. Day-to-day operations go over SSH: after registering your public key in the console, log in with <code>ssh root@{P}-{C}-ssh.&lt;node-domain&gt;:22</code>. The platform terminates TLS at the edge, so the machine itself doesn’t need sshd.</p>
+<p>Exposing a service is easy too. Hoody offers “bare port” proxying: bind the service to <code>127.0.0.1</code>, and it’s reachable at <code>https://{P}-{C}-http-{port}.&lt;node-domain&gt;</code>, with TLS terminated at the edge — no cloudflared, no firewall changes. If the URL is too long, add an alias in the console that points to a fixed port.</p>
+<p>Deployment is just a standard Linux service.</p>
+<p>The node I got is in Canada. Access from mainland China is decent — faster than the Oracle node in the US, though I’m not sure why.</p>
+<p>The second one is <a href="https://cloady.com/">Cloady</a>. It’s a different shape: not a full VM, but a container runner with a persistent volume. The free workspace (plan&#x3D;free) costs $0&#x2F;month; the app runs in usw1, exposes container port 8090, and gets 0.5 vCPU &#x2F; 1 GB RAM plus a 1 GB persistent volume mounted at <code>/data</code>. The overall free cap is 0.5 vCPU &#x2F; 1 GB &#x2F; 5 GB — exceed any of them and the whole workspace switches to paid. There are also monthly limits: 10 GB egress, 1 million requests, 4 CPU-hours, and 360 GB-hours of memory.</p>
+<p>Its biggest constraint is that “the source package for an upload source is frozen at creation”: <code>redeploy</code> rebuilds that package, it does not rebuild from your local code, and the source type can’t be changed. So you can’t update by “change code → redeploy”. My workaround is to put everything mutable on the persistent volume: the image only boots things, while <code>/data</code> holds the database, config, and any later binaries. To update, use <code>cloady exec</code> to write the new binary to <code>/data/wishbank</code>, then <code>stop/start</code> — no build, and the endpoint and instance identity stay the same.</p>
+<p>A few more things: with no traffic for 7 days, the free tier gets paused and you must start it manually; after 3 days stopped, the image is deleted; the volume is not backed up. There’s no systemd, so process supervision is up to your own launcher (I use a statically compiled <code>boot</code> as PID 1: it reads config, lays down a seed database, and execs the real service). That makes it a good “stable but low-maintenance” replica node, not a place for frequent code changes.</p>
+<p>The specs aren’t impressive, but for a small personal project they’re more than enough.</p>
+<p>The biggest advantage of Hoody and Cloady is stability: since I got them, neither has had a single incident — unlike Altare and Nodaroo, which we’ve covered before and which break every few days.</p>
+<p>Altare is a free container sandbox that I used to run as a second primary. It sits somewhere between a VM and a container: no systemd, a startup command you write yourself, and a platform restart when the service dies; file permissions are also frequently changed by the platform, so binaries randomly become non-executable. Worse, it changed providers: it used to be in Singapore (sg-sgp03), then the platform migrated the whole machine to Amsterdam (nl-ams01), and the IP, SSH port, and HTTP port all changed — the network from mainland China basically can’t reach it. On top of that, when the node’s disk fills up, it silently refuses to start. It’s now relegated to a backup slot.</p>
+<p>Nodaroo was a free Docker VPS, IPv6-only, with no public IPv4, but generous specs: 200% CPU &#x2F; 6 GB RAM &#x2F; 50 GB disk, Ubuntu 24.04. It had no systemd; autostart relied on a login script, and it was exposed through a dedicated Cloudflare Tunnel. First the tunnel started returning 530, then the root filesystem turned into FUSE (<code>fuseblk</code>), and the <code>mmap(MAP_SHARED)</code> that SQLite needs in WAL mode was rejected by the kernel outright. The service never came back. The vendor’s maintainers announced they were leaving, so I removed it from the cluster — a real-world sample of “free resources can walk away too”.</p>
+<p>Today, Nodaroo has officially announced that it will no longer offer free servers. Altare still works, but it has a fatal flaw: it changed providers, and the new provider’s network is unreachable from mainland China. Combined with its frequent incidents, it can only serve as a backup node.</p>
+<p>Oracle needs no introduction; the experience is worse than Hoody’s.</p>
+<p>If you know other free server channels, share them in the comments.</p>
+]]></content>
+      <categories>
+        <category>Tech Talk</category>
+      </categories>
+      <tags>
+        <tag>free-vps</tag>
+        <tag>high-availability</tag>
+        <tag>free-servers</tag>
+        <tag>cloud-server</tag>
+        <tag>hoody</tag>
+        <tag>cloady</tag>
+        <tag>multi-node</tag>
+      </tags>
+  </entry>
 </search>
