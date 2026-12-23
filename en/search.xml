@@ -5316,4 +5316,61 @@ protostuff deserilise cost &lt;span class=&quot;hljs_number&quot;&gt;127109&lt;/
         <tag>multi-node</tag>
       </tags>
   </entry>
+  <entry>
+    <title>A Complete Guide to Personal Website Ads: From Platform Choice to Revenue Growth</title>
+    <url>/en/posts/25732/</url>
+    <content><![CDATA[<p>Many indie developers face the same problem: the website is built, people are using it, but the revenue line stays at zero. Ads are the most realistic way for a personal website to make money — yet once you actually start, you realize you have to answer three questions in order: <strong>Which platforms will take you? How do you get set up and actually paid? And once ads are live, how do you grow the revenue?</strong></p>
+<p>This guide walks that exact path, from start to finish.</p>
+<span id="more"></span>
+
+<h2 id="Step-1-Choosing-a-platform-—-clear-the-licensing-hurdle-first"><a href="#Step-1-Choosing-a-platform-—-clear-the-licensing-hurdle-first" class="headerlink" title="Step 1: Choosing a platform — clear the licensing hurdle first"></a>Step 1: Choosing a platform — clear the licensing hurdle first</h2><p>Before picking a platform, think about what “identity” your website has.</p>
+<p>For developers in China, the barrier of domestic ad networks (Baidu Union, Pangle, Tencent’s YLH, and the like) is not the integration code — it’s the paperwork. Your site must have an ICP filing, and an <em>individual</em> ICP filing is, by regulation, not allowed to carry commercial activity, ads included. Nobody may come knocking for a while, but if they do, your filing can be revoked. On top of that, mainstream networks generally require a registered company — or at least a registered sole-proprietor business — to pass onboarding, and payouts go through corporate banking channels. Registering and maintaining a business entity just to run ads is hardly worth it for most individual webmasters.</p>
+<p>So the conclusion at this gate is simple: <strong>if you don’t already have a company entity, host your service and your revenue abroad.</strong> Foreign platforms require no ICP filing and no company registration; you can sign up and get paid as an individual. Counterintuitively, that’s the shortest path.</p>
+<p>Among foreign platforms, I recommend two, in a primary-plus-supplement pairing:</p>
+<ul>
+<li><strong>AdSense is the first choice.</strong> Its advertisers are mostly brands, so ad quality is relatively high, contextual matching is decent, the user experience is restrained, and payouts are reliable. The trade-off: site review is strict — content quality and traffic sources both matter, brand-new or pure-tool sites may not get approved, and policy violations can get your serving suspended.</li>
+<li><strong>Adsterra is the supplement.</strong> It has virtually no entry barrier; personal sites, new sites, and tool sites all get in quickly, and the formats are plentiful (banners, native banners, social bar, smartlinks, and more). It’s good for filling pages and slots AdSense doesn’t cover. The trade-off: ad quality varies a lot and eCPM depends heavily on your audience’s geography. We tried intrusive formats like popunders and later removed them deliberately — a short-term revenue bump that costs you users in the long run.</li>
+</ul>
+<p>In short: build on AdSense, use Adsterra wherever AdSense won’t go or hasn’t approved you yet, and go easy on intrusive formats.</p>
+<h2 id="Step-2-Integration-and-getting-paid-—-easier-than-you-think"><a href="#Step-2-Integration-and-getting-paid-—-easier-than-you-think" class="headerlink" title="Step 2: Integration and getting paid — easier than you think"></a>Step 2: Integration and getting paid — easier than you think</h2><p>With the platforms settled, the integration itself is straightforward. The part that actually gives people headaches is getting the money back into a Chinese bank account.</p>
+<p>For AdSense, I’ve already written the full pipeline in operational order — payment profile, W-8BEN tax info, PIN address verification, wire transfer to a Chinese bank card, and currency conversion in your banking app. Just follow it: <a href="https://lichuanyang.top/posts/47899/">Getting AdSense Payments into China: The Complete Walkthrough</a> (in Chinese).</p>
+<p>Adsterra’s onboarding and payout bar is even lower, but it has its own quirks (anti-adblock domain rotation, for one). A dedicated hands-on post is coming.</p>
+<p>At this point your ads serve and your money arrives. But a new problem shows up fast: traffic looks decent, yet the revenue is pitiful. That’s the part this guide really wants to dig into.</p>
+<h2 id="Step-3-Growing-revenue-—-don’t-just-watch-traffic"><a href="#Step-3-Growing-revenue-—-don’t-just-watch-traffic" class="headerlink" title="Step 3: Growing revenue — don’t just watch traffic"></a>Step 3: Growing revenue — don’t just watch traffic</h2><p>Ad revenue roughly breaks down into one formula:</p>
+<p><strong>Ad revenue ≈ users × ad impressions per user × revenue per thousand impressions</strong></p>
+<p>Revenue per thousand impressions is set by the platform and your audience’s geography — there’s little a webmaster can do about it. So the work goes into the first two factors. Everyone understands user count; the variable behind impressions per user — <strong>time on site</strong> — is the one people overlook.</p>
+<p>Ads are billed on impressions and clicks. A visitor who stays 30 seconds and one who stays 10 minutes can differ in ad impressions by several times, even an order of magnitude. Content sites have it easy: reading one article takes minutes. Tool sites are the opposite — “use it and leave” is the norm, and no matter how big the traffic is, a few dozen seconds per visit won’t pay. At that point, instead of grinding for new users, make the same user stay longer and come back more often. GA4’s “average engagement time” and “engaged sessions” metrics are the most direct way to track this — every webmaster should watch them.</p>
+<h3 id="An-example-how-we-“keep-time”-on-our-video-website"><a href="#An-example-how-we-“keep-time”-on-our-video-website" class="headerlink" title="An example: how we “keep time” on our video website"></a>An example: how we “keep time” on our video website</h3><p>We run a free AI video generator at <a href="https://video.lichuanyang.top/">video.lichuanyang.top</a> that turns a text script into a finished video with voiceover and subtitles — a classic tool site. It has one natural property: generation takes waiting; a multi-shot video runs for minutes. Around that property, our whole approach is two sentences: <strong>turn waiting into being online, and turn one-off usage into coming back.</strong></p>
+<p>Concretely:</p>
+<ul>
+<li><strong>Make waiting visible.</strong> Generation runs as async tasks with each shot’s progress rendered live on the page. Watching the progress bar advance keeps users on the page — waiting, normally a tool site’s weakness, becomes a source of time on site once it’s visible.</li>
+<li><strong>Don’t lose users on failure.</strong> When the upstream queue is busy, users used to hit an error and leave. We switched to automatic queued retries, so users are willing to keep the page open and wait for the result. Time that would have churned becomes time on site — and the success rate goes up too.</li>
+<li><strong>Give them a reason to come back.</strong> Results are saved to a local library, so users can close the page, do something else, and come back later to pick up the video. The success screen offers a “create another” button to nudge a second creation. One generation becomes two visits; one success becomes a creating streak.</li>
+</ul>
+<p>And one hard rule: ads never block core actions, and intrusive formats stay off. Time on site is the foundation of revenue — sacrificing experience for one more ad slot is picking up sesame seeds while losing the watermelon.</p>
+<p>After this design shipped, with zero extra user acquisition, average engagement time per user nearly doubled — the opportunity for ad impressions per user went up first. That’s what time on site means as a revenue lever.</p>
+<p>As for the traffic side, this site now gets most of its users from open-source repo links and citations by AI assistants — a very different game from classic SEO, and a topic for a separate post.</p>
+<h2 id="Summary"><a href="#Summary" class="headerlink" title="Summary"></a>Summary</h2><p>Back to the three questions from the top:</p>
+<ol>
+<li><strong>Which platforms will take you?</strong> No company entity means hosting and monetizing abroad; AdSense as the primary, Adsterra as the supplement.</li>
+<li><strong>How do you get paid?</strong> The full AdSense pipeline is in the <a href="https://lichuanyang.top/posts/47899/">previous post</a> (in Chinese); the Adsterra hands-on guide is coming next.</li>
+<li><strong>How do you grow revenue?</strong> Don’t just watch traffic. Design time on site as a product feature: make waiting visible, don’t lose users on failure, and give users a reason to come back — especially for tool sites.</li>
+</ol>
+<p>Stay tuned for the rest of this series.</p>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><h3 id="Q-Can-a-website-with-an-individual-ICP-filing-run-ads"><a href="#Q-Can-a-website-with-an-individual-ICP-filing-run-ads" class="headerlink" title="Q: Can a website with an individual ICP filing run ads?"></a>Q: Can a website with an individual ICP filing run ads?</h3><p>By regulation, an individual ICP filing cannot carry commercial activity, so running domestic ad network ads risks having the filing revoked — and mainstream networks generally require a company or registered sole-proprietor business anyway. The safe route is to host the site abroad and join foreign ad platforms, which require neither an ICP filing nor a company entity.</p>
+<h3 id="Q-AdSense-or-Adsterra-—-which-should-you-choose"><a href="#Q-AdSense-or-Adsterra-—-which-should-you-choose" class="headerlink" title="Q: AdSense or Adsterra — which should you choose?"></a>Q: AdSense or Adsterra — which should you choose?</h3><p>AdSense offers higher ad quality and reliable payouts but reviews sites strictly, so make it your first choice. Adsterra has a low barrier and many formats, which suits new sites, tool sites, or pages AdSense doesn’t cover. The two can coexist, split by page and ad slot.</p>
+<h3 id="Q-Why-does-time-on-site-affect-ad-revenue"><a href="#Q-Why-does-time-on-site-affect-ad-revenue" class="headerlink" title="Q: Why does time on site affect ad revenue?"></a>Q: Why does time on site affect ad revenue?</h3><p>Ads are billed on impressions and clicks: the longer a visitor stays and the more pages they view, the more ad impressions are served and the more revenue you earn. For tool sites, designing “wait, retry, come back for the result” into the product flow often lifts revenue more than pure user acquisition does.</p>
+]]></content>
+      <categories>
+        <category>Tech Talk</category>
+      </categories>
+      <tags>
+        <tag>ad-monetization</tag>
+        <tag>adsense</tag>
+        <tag>adsterra</tag>
+        <tag>personal-website</tag>
+        <tag>website-operations</tag>
+        <tag>time-on-site</tag>
+      </tags>
+  </entry>
 </search>

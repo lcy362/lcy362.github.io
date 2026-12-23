@@ -10,7 +10,28 @@
   <rights>All rights reserved 2026, 流沙</rights>
   <subtitle>聚沙成塔，让每一步都有选择</subtitle>
   <title>Mobility</title>
-  <updated>2026-12-14T11:40:21.367Z</updated>
+  <updated>2026-12-22T12:43:34.757Z</updated>
+  <entry>
+    <author>
+      <name>流沙</name>
+    </author>
+    <category term="技术杂谈" scheme="https://lichuanyang.top/categories/%E6%8A%80%E6%9C%AF%E6%9D%82%E8%B0%88/"/>
+    <category term="AdSense" scheme="https://lichuanyang.top/tags/AdSense/"/>
+    <category term="广告变现" scheme="https://lichuanyang.top/tags/%E5%B9%BF%E5%91%8A%E5%8F%98%E7%8E%B0/"/>
+    <category term="Adsterra" scheme="https://lichuanyang.top/tags/Adsterra/"/>
+    <category term="个人网站" scheme="https://lichuanyang.top/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/"/>
+    <category term="网站运营" scheme="https://lichuanyang.top/tags/%E7%BD%91%E7%AB%99%E8%BF%90%E8%90%A5/"/>
+    <category term="在线时长" scheme="https://lichuanyang.top/tags/%E5%9C%A8%E7%BA%BF%E6%97%B6%E9%95%BF/"/>
+    <content>
+      <![CDATA[<p>很多个人开发者都面临同一个问题：网站做出来了，也有人来用，但收入一直是零。广告是个人网站最现实的变现方式，可真要动手，会发现要依次回答三个问题：<strong>能接哪家平台？怎么接入并把钱收回来？接上之后，收入怎么做大？</strong></p><p>这篇就按这条路线，把个人网站接广告这件事从头到尾讲一遍。</p><span id="more"></span><h2 id="第一步：选平台——先过资质这道关"><a href="#第一步：选平台——先过资质这道关" class="headerlink" title="第一步：选平台——先过资质这道关"></a>第一步：选平台——先过资质这道关</h2><p>选平台之前，先想清楚一个问题：你的网站是什么「身份」。</p><p>国内的广告联盟（百度联盟、穿山甲、优量汇等），对个人开发者来说门槛不在接入技术，而在资质：网站必须 ICP 备案，而个人性质的备案按规定不能从事商业活动，接广告就在此列——平时可能没人管，一旦被查到就有被注销备案的风险；主流联盟入驻审核又普遍要求公司资质，或至少注册一个个体工商户，结算也走对公流程。为了接广告专门去注册主体、维护报税，对大多数个人站长来说并不划算。</p><p>所以这一关的结论很简单：<strong>没有现成的公司主体，就把服务和营收整体放到国外</strong>。国外平台不需要备案、不需要公司资质，个人身份就能注册收款，路径反而最短。</p><p>国外平台里，我推荐两个，按主次搭配：</p><ul><li><strong>AdSense 是首选</strong>。广告主以品牌客户为主，广告质量相对高，和页面内容匹配度好，用户体验克制，结算也稳定。代价是站点审核较严，内容质量和流量来源都有要求，新站、纯工具站可能申请不下来，违规也会被停投放。</li><li><strong>Adsterra 做补充</strong>。几乎没门槛，个人站、新站、工具站都能快速接入，广告形式丰富（Banner、Native Banner、Social Bar、Smartlink 等），适合填 AdSense 覆盖不到的页面和位置。代价是广告质量参差不齐，eCPM 受用户地区影响大；Popunder 这类强干扰形式我们用过后来主动下线了——短期多点收入，长期伤用户。</li></ul><p>也就是说，先用 AdSense 打底，过不了审或覆盖不到的地方用 Adsterra 补位，强干扰形式慎用。</p><h2 id="第二步：接入和收款——流程比想象中简单"><a href="#第二步：接入和收款——流程比想象中简单" class="headerlink" title="第二步：接入和收款——流程比想象中简单"></a>第二步：接入和收款——流程比想象中简单</h2><p>平台定了，接入本身没什么难的，真正让人头疼的是「把钱收回国内」这一段。</p><p>AdSense 的完整流程——付款资料、W-8BEN 税务信息、PIN 地址验证、国内银行卡电汇收款、手机银行结汇——我在上一篇文章里已经按实操顺序完整写过，照着走就行：<a href="/posts/47899/">AdSense 国内收款全攻略</a>。</p><p>Adsterra 的接入和收款门槛更低，但有自己的坑（比如反拦截域名的轮换），后面我会单独写一篇实战。</p><p>到这一步，广告已经能正常展示、钱也能到账了。但很快你会发现新问题：流量看着不错，收入却少得可怜。这才是本指南真正想展开的部分。</p><h2 id="第三步：做大收入——别只盯用户量"><a href="#第三步：做大收入——别只盯用户量" class="headerlink" title="第三步：做大收入——别只盯用户量"></a>第三步：做大收入——别只盯用户量</h2><p>广告收入可以粗略拆成一个公式：</p><p><strong>广告收入 ≈ 用户量 × 人均广告展示次数 × 千次展示收益</strong></p><p>千次展示收益由平台和用户地区决定，站长能动的空间不大，所以功夫要下在前两项上。用户量大家都懂，不用多说；但人均广告展示次数背后的变量——<strong>在线时长</strong>——经常被忽略。</p><p>广告是按展示和点击结算的。一个用户停留 30 秒和停留 10 分钟，产生的广告展示可能差几倍到十几倍。内容站天然占便宜，读者看一篇文章就是好几分钟；工具站则相反，「用完即走」是常态，流量再大，人均停留只有几十秒，收入也上不去。这时候与其拼命拉新，不如让同一个用户多待一会儿、多来几次。GA4 里的「人均互动时长」「互动会话率」就是衡量这件事最直接的指标，建议站长都盯起来。</p><h3 id="一个例子：我们怎么给视频网站「留时间」"><a href="#一个例子：我们怎么给视频网站「留时间」" class="headerlink" title="一个例子：我们怎么给视频网站「留时间」"></a>一个例子：我们怎么给视频网站「留时间」</h3><p>我们有个免费 AI 视频生成网站 <a href="https://video.lichuanyang.top/">video.lichuanyang.top</a>，把文字脚本变成带配音、字幕的成片，典型的工具站。它有个天然特点：生成需要等待，一条多镜头的片子要跑好几分钟。围绕这个特点，我们的思路就两句话：<strong>把「等待」变成「在线」，把「一次性使用」变成「会回来」</strong>。</p><p>具体是这么做的：</p><ul><li><strong>等待可视化</strong>。生成走异步任务，每个镜头的进度实时展示在页面上。用户看着进度一段段往前走，自然留在页面上——等待本来是工具站的劣势，做成可见的进度后，反而成了在线时长的来源。</li><li><strong>失败不流失</strong>。上游队列繁忙时，以前用户碰到报错就直接走了；后来改成自动排队重试，用户愿意挂着页面等结果。原本会流失的时间，变成了在线时长，成功率也上去了。</li><li><strong>给一个回来的理由</strong>。生成结果存进本地作品库，用户可以关掉页面去干别的，稍后「回来取片」；成功页上再放一个「再来一个」按钮，引导顺手做第二条。一次生成变成两次访问，一次成功变成连续创作。</li></ul><p>还有一条底线：广告不遮挡核心操作，强干扰形式不用。在线时长是收入的地基，为多塞一个广告位牺牲体验，是捡芝麻丢西瓜。</p><p>这套设计上线后，没有多拉一个新用户，人均互动时长就接近翻倍——人均广告展示的机会先上去了。这就是「在线时长」作为收入杠杆的意义。</p><p>至于用户量那一头，这个站如今主要靠开源仓库外链和 AI 助手的引用推荐获客，和传统 SEO 玩法已经很不一样，这个话题后面单独写。</p><h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>回到开头的三个问题：</p><ol><li><strong>能接哪家？</strong> 没有公司主体就把服务和营收放国外；AdSense 为主，Adsterra 补充。</li><li><strong>怎么收钱？</strong> AdSense 全流程见<a href="/posts/47899/">上一篇</a>，Adsterra 实战篇后边就写。</li><li><strong>收入怎么做大？</strong> 别只盯用户量，把在线时长当产品功能来设计：等待可视化、失败不流失、给用户一个回来的理由——工具站尤其如此。</li></ol><p>欢迎继续关注这个系列。</p><h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="Q-个人备案的网站可以接广告吗？"><a href="#Q-个人备案的网站可以接广告吗？" class="headerlink" title="Q: 个人备案的网站可以接广告吗？"></a>Q: 个人备案的网站可以接广告吗？</h3><p>按规定，个人性质的 ICP 备案不能从事商业活动，接国内广告联盟的广告有被注销备案的风险，且主流联盟普遍要求公司或个体工商户资质。稳妥的做法是把网站部署在国外、接国外广告平台，不需要备案，也不需要公司主体。</p><h3 id="Q-AdSense-和-Adsterra-怎么选？"><a href="#Q-AdSense-和-Adsterra-怎么选？" class="headerlink" title="Q: AdSense 和 Adsterra 怎么选？"></a>Q: AdSense 和 Adsterra 怎么选？</h3><p>AdSense 广告质量更高、结算稳定，但站点审核严格，建议作为首选；Adsterra 门槛低、广告形式多，适合新站、工具站，或用来补充 AdSense 覆盖不到的页面。两者可以按页面和广告位分工共存。</p><h3 id="Q-为什么在线时长会影响广告收入？"><a href="#Q-为什么在线时长会影响广告收入？" class="headerlink" title="Q: 为什么在线时长会影响广告收入？"></a>Q: 为什么在线时长会影响广告收入？</h3><p>广告按展示和点击结算，用户停留越久、浏览页面越多，广告展示次数就越多，收入越高。对工具站来说，把「等待、重试、回来取结果」设计进产品流程，往往比单纯拉新更能提升收入。</p>]]>
+    </content>
+    <id>https://lichuanyang.top/posts/25732/</id>
+    <link href="https://lichuanyang.top/posts/25732/"/>
+    <published>2026-12-22T10:49:47.000Z</published>
+    <summary>个人网站想靠广告赚钱，其实要依次回答三个问题：能接哪家平台？怎么接入并把钱收回来？接上之后收入怎么做大？这篇按这条路线展开：国内联盟的资质门槛、AdSense 与 Adsterra 的组合策略，以及最容易被忽略的收入变量——在线时长，并用我们自己的 AI 视频网站说明提升在线时长的产品思路。</summary>
+    <title>个人网站广告全指南：从平台选择到收入提升</title>
+    <updated>2026-12-22T12:43:34.757Z</updated>
+  </entry>
   <entry>
     <author>
       <name>流沙</name>
@@ -584,22 +605,5 @@
     <summary>从 redo log、undo log 到隔离级别，刨根问底讲清楚数据库事务和 ACID 的完整机制。</summary>
     <title>从redolog,undolog到隔离级别，刨根问底，讲清楚事务和ACID</title>
     <updated>2026-09-14T12:02:20.616Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>流沙</name>
-    </author>
-    <category term="云原生" scheme="https://lichuanyang.top/categories/%E4%BA%91%E5%8E%9F%E7%94%9F/"/>
-    <category term="kubernetes" scheme="https://lichuanyang.top/tags/kubernetes/"/>
-    <category term="持续集成" scheme="https://lichuanyang.top/tags/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/"/>
-    <content>
-      <![CDATA[<p>很多创业公司相比于大厂，一个非常重要的劣势就是基础设施不完善，没有各种各样完善的工具。因此，我打算整理一下，基于开源社区提供的能力，如何用尽量小的运维和开发成本，去搭建出一套体验良好的开发流程。</p><span id="more"></span><p>首先，我们理一下整个开发流程中的必备步骤都有哪些，我大概罗列一下，包括项目的创建、开发、code review、部署测试环境、部署灰度和线上环境、查看线上监控、日志、以及排查问题等。</p><p>根据这整个流程链条，我们再来理一下为了尽可能的提升开发和运维效率，我们需要把哪些方面保障好，以及这些方面可以有什么低成本的解决方案。</p><p>有几个点吧：</p><ul><li>快速创建一个项目，并且将必备的web、监控、日志等组件添加好；</li><li>提升一些常规的代码开发，比如数据库增删改查的开发效率；</li><li>简化打包到部署的流程，测试环境能自动部署更好；</li><li>能够给每个服务轻松的加上一整套监控和报警，包括通用的机器、jvm、接口层面的指标，和根据业务自定义的指标；</li><li>能有地方集中看各个节点的日志；</li><li>必要的时候，可以在线上节点上有强力的工具帮助排查问题。</li></ul><p>接下来，我们就看一下这些问题分别怎么解决。</p><h2 id="部署环境"><a href="#部署环境" class="headerlink" title="部署环境"></a>部署环境</h2><p>首先，在本文的标题中，其实已经假定了部署环境就是kubernetes, 所以，我先说一下为什么只有kubernetes这一个选项。随便翻开一个kubernetes的介绍资料，我们都可以看到很多它的优势说明，这里我们不多赘述。而其中最关键的，也是每个人都能切身体会到的好处，其实就是它提供了完善的自动扩缩容机制。可以非常简单的设置一个cpu消耗的期望值，k8s集群就可以根据目前cpu的负载去调整pod数量。我对比了我们启用自动扩缩容前后的数据，每天的机器成本可以相差接近600美金，占总成本的1&#x2F;3还要多。</p><p>由于k8s本身的运维成本是很高的，推荐直接购买云服务商的服务，无论aws还是阿里云，都提供了很完善的k8s集群功能。</p><p>另外，推荐使用 kuboard (<a href="https://kuboard.cn/">https://kuboard.cn/</a>) 这个工具对k8s进行管理。kuboard是一个图像化的k8s管理工具，包括部署、配置、扩容、登入pod等常见操作，都可以在图形化界面下操作，使用很方便。</p><h2 id="项目开发"><a href="#项目开发" class="headerlink" title="项目开发"></a>项目开发</h2><p>一般基于spring initializr创建一个项目就可以。对于常用的日志、监控等各类配置，建议整理一份最佳实践并做一个模板项目。新项目可以基于这个模板项目来创建，可以利用mvn archetype或者类似的工具让这个过程更加顺畅。</p><p>至于一些常用的数据库、缓存等基本代码，感觉spring全家桶已经足够好用了。</p><p>对于code review, 我们可以使用gitlab的webhook, 当代码提交时，自动给项目组的人发通知。</p><h2 id="打包-部署"><a href="#打包-部署" class="headerlink" title="打包&amp;部署"></a>打包&amp;部署</h2><p>对于springboot项目，可以用buildpacks 打成docker镜像，而不用再考虑docker file的细节。具体的buildpacks产品，我们用的是paketo buildpacks, 其他的诸如cloudfoundry,heroku也都差不多，目前没有还研究这些包有什么具体需求。</p><p>接下来，我们仍然可以利用gitlab的webhook, 触发一次jenkins的构建任务。在jenkins的构建任务重，我们可以完成打包和部署到kubernetes测试集群这些操作。</p><h2 id="监控-报警"><a href="#监控-报警" class="headerlink" title="监控&amp;报警"></a>监控&amp;报警</h2><p>推荐使用 prometheus + grafana 套餐即可，关于prometheus的使用，以及在springboot项目下的配置，可以参考我之前的文章  h<a href="https://lichuanyang.top/posts/28288/">ttps:&#x2F;&#x2F;lichuanyang.top&#x2F;posts&#x2F;28288&#x2F;</a>  。</p><p>在k8s上，可以装一个weave cloud agent， 然后就可以配置对prometheus接口进行自动抓取了。</p><p>在grafana里，可以直接写promeql配置监控报表。 另外，grafana官网上，有大量的别人共享出来的图表，可以直接使用。</p><p>在grafana里，也可以配置各种各样自定义规则的报警。如果使用飞书的话，在飞书里配置grafana助手，可以很容易的将飞书作为grafana的报警通道。</p><h2 id="日志"><a href="#日志" class="headerlink" title="日志"></a>日志</h2><p>可以使用loki (<a href="https://grafana.com/oss/loki/">https://grafana.com/oss/loki/</a>)作为日志收集、查询的工具。loki可以认为是一个轻量级的ELK, 其维护成本会比ELK低很多。</p><h2 id="排查问题"><a href="#排查问题" class="headerlink" title="排查问题"></a>排查问题</h2><p>对于java的项目，使用神器arthas可以解决绝大多数问题排查的需求。对于arthas的接入，可以采用arthas springboot starter这种方式 。而对于k8s上的pod, 如果环境能够和办公环境打通，那可以利用k8s的port forward 功能，将arthas的端口转发到本地来。 当然，这样做的话，务必要控制好权限。</p><h2 id="金丝雀部署"><a href="#金丝雀部署" class="headerlink" title="金丝雀部署"></a>金丝雀部署</h2><p>关于金丝雀部署的作用和实现方式，可以参考我的另一篇文章 <a href="https://lichuanyang.top/posts/30764/">https://lichuanyang.top/posts/30764/</a></p><p>总结一下, 对于运维来说，只需要维护一些诸如gitlab, kuboard, prometheus, grafana, loki之类的基础设施，而且基本都是一些维护较简单的工具。在此基础上，我们辅助以合理的流程和技巧，就能实现一个非常好的开发体验。</p><h2 id="原文地址-https-lichuanyang-top-posts-40964"><a href="#原文地址-https-lichuanyang-top-posts-40964" class="headerlink" title="原文地址: https://lichuanyang.top/posts/40964/"></a>原文地址: <a href="https://lichuanyang.top/posts/40964/">https://lichuanyang.top/posts/40964/</a></h2>]]>
-    </content>
-    <id>https://lichuanyang.top/posts/40964/</id>
-    <link href="https://lichuanyang.top/posts/40964/"/>
-    <published>2022-01-26T07:19:32.000Z</published>
-    <summary>创业公司低成本使用 Kubernetes 的实践经验，从项目创建到部署监控的全流程开源方案。</summary>
-    <title>java项目低学习成本使用kubernetes的实践经验</title>
-    <updated>2026-09-14T12:02:20.615Z</updated>
   </entry>
 </feed>
